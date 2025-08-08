@@ -155,12 +155,10 @@ func (x *GetLocationsByRouteRequest) GetRouteId() string {
 
 // Response containing location data for multiple buses
 type LocationsResponse struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	RouteId         string                 `protobuf:"bytes,1,opt,name=route_id,json=routeId,proto3" json:"route_id,omitempty"`
-	LastUpdatedUnix int64                  `protobuf:"varint,2,opt,name=last_updated_unix,json=lastUpdatedUnix,proto3" json:"last_updated_unix,omitempty"` // Unix timestamp in seconds
-	Buses           []*BusLocation         `protobuf:"bytes,3,rep,name=buses,proto3" json:"buses,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Buses         []*BusLocation         `protobuf:"bytes,3,rep,name=buses,proto3" json:"buses,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LocationsResponse) Reset() {
@@ -193,20 +191,6 @@ func (*LocationsResponse) Descriptor() ([]byte, []int) {
 	return file_usm_bus_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *LocationsResponse) GetRouteId() string {
-	if x != nil {
-		return x.RouteId
-	}
-	return ""
-}
-
-func (x *LocationsResponse) GetLastUpdatedUnix() int64 {
-	if x != nil {
-		return x.LastUpdatedUnix
-	}
-	return 0
-}
-
 func (x *LocationsResponse) GetBuses() []*BusLocation {
 	if x != nil {
 		return x.Buses
@@ -217,9 +201,10 @@ func (x *LocationsResponse) GetBuses() []*BusLocation {
 // Bus location data
 type BusLocation struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	BusId         string                 `protobuf:"bytes,1,opt,name=bus_id,json=busId,proto3" json:"bus_id,omitempty"` // e.g., "B1", "B2", etc.
-	Latitude      float64                `protobuf:"fixed64,2,opt,name=latitude,proto3" json:"latitude,omitempty"`
-	Longitude     float64                `protobuf:"fixed64,3,opt,name=longitude,proto3" json:"longitude,omitempty"`
+	BusId         string                 `protobuf:"bytes,1,opt,name=bus_id,json=busId,proto3" json:"bus_id,omitempty"`       // e.g., "B1", "B2", etc.
+	RouteId       string                 `protobuf:"bytes,2,opt,name=route_id,json=routeId,proto3" json:"route_id,omitempty"` // e.g., "A", "B", "C", etc.
+	Latitude      float64                `protobuf:"fixed64,3,opt,name=latitude,proto3" json:"latitude,omitempty"`            // Latitude of the bus location
+	Longitude     float64                `protobuf:"fixed64,4,opt,name=longitude,proto3" json:"longitude,omitempty"`          // Longitude of the bus location
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -261,6 +246,13 @@ func (x *BusLocation) GetBusId() string {
 	return ""
 }
 
+func (x *BusLocation) GetRouteId() string {
+	if x != nil {
+		return x.RouteId
+	}
+	return ""
+}
+
 func (x *BusLocation) GetLatitude() float64 {
 	if x != nil {
 		return x.Latitude
@@ -286,15 +278,14 @@ const file_usm_bus_proto_rawDesc = "" +
 	"\aseconds\x18\x01 \x01(\x03R\aseconds\x12\x14\n" +
 	"\x05nanos\x18\x02 \x01(\x05R\x05nanos\"7\n" +
 	"\x1aGetLocationsByRouteRequest\x12\x19\n" +
-	"\broute_id\x18\x01 \x01(\tR\arouteId\"\x86\x01\n" +
-	"\x11LocationsResponse\x12\x19\n" +
-	"\broute_id\x18\x01 \x01(\tR\arouteId\x12*\n" +
-	"\x11last_updated_unix\x18\x02 \x01(\x03R\x0flastUpdatedUnix\x12*\n" +
-	"\x05buses\x18\x03 \x03(\v2\x14.usm_bus.BusLocationR\x05buses\"^\n" +
+	"\broute_id\x18\x01 \x01(\tR\arouteId\"?\n" +
+	"\x11LocationsResponse\x12*\n" +
+	"\x05buses\x18\x03 \x03(\v2\x14.usm_bus.BusLocationR\x05buses\"y\n" +
 	"\vBusLocation\x12\x15\n" +
-	"\x06bus_id\x18\x01 \x01(\tR\x05busId\x12\x1a\n" +
-	"\blatitude\x18\x02 \x01(\x01R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\x03 \x01(\x01R\tlongitude2\xa3\x01\n" +
+	"\x06bus_id\x18\x01 \x01(\tR\x05busId\x12\x19\n" +
+	"\broute_id\x18\x02 \x01(\tR\arouteId\x12\x1a\n" +
+	"\blatitude\x18\x03 \x01(\x01R\blatitude\x12\x1c\n" +
+	"\tlongitude\x18\x04 \x01(\x01R\tlongitude2\xa3\x01\n" +
 	"\x06USMBus\x12?\n" +
 	"\fGetLocations\x12\x11.usm_bus.NoParams\x1a\x1a.usm_bus.LocationsResponse0\x01\x12X\n" +
 	"\x13GetLocationsByRoute\x12#.usm_bus.GetLocationsByRouteRequest\x1a\x1a.usm_bus.LocationsResponse0\x01B\x1dZ\x1bgithub.com/ezrachai/usm-busb\x06proto3"

@@ -22,14 +22,13 @@ message GetLocationsByRouteRequest {
 
 // Response containing location data for multiple buses
 message LocationsResponse {
-    string route_id = 1;
-    int64 last_updated_unix = 2; // Unix timestamp in seconds
     repeated BusLocation buses = 3;
 }
 
 // Bus location data
 message BusLocation {
     string bus_id = 1;    // e.g., "B1", "B2", etc.
-    double latitude = 2;
-    double longitude = 3;
+    string route_id = 2; // e.g., "A", "B", "C", etc.
+    double latitude = 3;  // Latitude of the bus location
+    double longitude = 4; // Longitude of the bus location
 }
